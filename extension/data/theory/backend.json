@@ -1,0 +1,86 @@
+[
+  {
+    "id": "backend-001",
+    "category": "backend",
+    "difficulty": "intermediate",
+    "question": "What is a Flask Blueprint and why would you use it in this project?",
+    "expected": [
+      "Groups related routes",
+      "Keeps app factory / modules organized"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-002",
+    "category": "backend",
+    "difficulty": "basic",
+    "question": "What is the difference between a route handler and a service or business-logic function?",
+    "expected": [
+      "Route receives HTTP",
+      "Business rules should not live only in the route"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-003",
+    "category": "backend",
+    "difficulty": "intermediate",
+    "question": "Why should backend validation exist even when the frontend already validates input?",
+    "expected": [
+      "Frontend can be bypassed",
+      "API must not trust the client"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-004",
+    "category": "backend",
+    "difficulty": "project-specific",
+    "question": "Show me one POST endpoint in your Flask app and explain what it validates before writing to the database.",
+    "expected": [
+      "Names a real endpoint",
+      "Mentions validation and db.session"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-005",
+    "category": "backend",
+    "difficulty": "intermediate",
+    "question": "How does your backend decide which role can call a protected endpoint?",
+    "expected": [
+      "JWT/session identity",
+      "Role or decorator check on the server"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-006",
+    "category": "backend",
+    "difficulty": "project-specific",
+    "question": "If I send a request with a missing required field, what HTTP status does your API return and where is that coded?",
+    "expected": [
+      "400 or similar",
+      "Can point to the code"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-007",
+    "category": "backend",
+    "difficulty": "basic",
+    "question": "What does jsonify do, and why might you return a dict with a status code instead of only returning a string?",
+    "expected": [
+      "JSON response",
+      "Clients need structured data and status"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  }
+]

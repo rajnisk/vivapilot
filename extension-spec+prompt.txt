@@ -1,0 +1,1303 @@
+VIVAWORKFLOW PORTAL — VIVA EXAMINER EXTENSION
+PRODUCT SPECIFICATION + CURSOR AI BUILD PROMPT
+================================================
+
+PURPOSE
+-------
+Build a browser extension for the VivaWorkflow portal that helps an examiner conduct a strict 30-minute viva consistently and quickly.
+
+The extension is an examiner-side assistant. It should NOT automatically decide marks or fabricate evidence. It should provide:
+- quick controls for the portal's Yes/No rubric radio buttons
+- project-specific rubric checklists
+- stage-by-stage suggested examiner questions/scripts
+- theory-question suggestions
+- live frontend/backend coding-question suggestions
+- examiner notes/status
+- a clear 30-minute timer/workflow
+- fast navigation between viva stages
+
+CURRENT PORTAL RADIO BUTTON BEHAVIOUR
+-------------------------------------
+The portal uses radio inputs where:
+- id ending in "o1" = YES
+- id ending in "o2" = NO
+
+Current working console snippets:
+
+YES ALL:
+document.querySelectorAll('input[type="radio"][id$="o1"]').forEach(el => el.checked = true);
+
+NO ALL:
+document.querySelectorAll('input[type="radio"][id$="o2"]').forEach(el => el.checked = true);
+
+IMPORTANT:
+Do not assume changing .checked alone is always enough. First inspect how the portal reacts to radio changes. If needed, trigger the appropriate input/change/click event so the portal's own state is updated.
+
+Before implementation:
+1. Inspect the actual DOM.
+2. Identify the radio input structure.
+3. Test whether click(), change events, or input events are required.
+4. Make the selector/configuration easy to change if the portal changes.
+
+CORE VIVA FORMAT
+----------------
+Total viva = 30 minutes.
+
+TIME ALLOCATION:
+0–10 min:
+- greeting/setup
+- second device/camera verification
+- ID verification
+- student downloads project
+- student runs project
+- troubleshoot only as necessary
+- 10-minute run requirement
+
+10–20 min:
+- student presents project
+- examiner verifies all applicable rubrics
+- examiner asks for missing/unclear rubric evidence
+- project workflow understanding
+
+20–30 min:
+- GitHub/submission verification
+- 3 theory questions
+- frontend coding/change question
+- backend coding/change question
+- feedback and closing
+
+The extension should have a visible countdown timer:
+00:00–10:00 = SETUP/RUN
+10:00–20:00 = DEMO + RUBRICS
+20:00–30:00 = GITHUB + THEORY + CODING
+
+Allow pause/reset/restart for examiner convenience.
+
+IMPORTANT UX PRINCIPLE
+----------------------
+The extension must reduce examiner typing/clicking, not replace examiner judgment.
+
+Never automatically mark a rubric YES just because a suggested question was answered correctly.
+The examiner explicitly chooses YES/NO.
+
+PROJECT SELECTION
+-----------------
+At the beginning of the rubric/question workflow, ask:
+
+"Which project did the student implement?"
+
+Options:
+1. Placement Portal
+2. Trekking Management
+
+The selected project controls:
+- rubric list
+- rubric descriptions
+- rubric-specific verification prompts
+- workflow question suggestions
+- theory question context
+- coding question suggestions
+
+Remember the selected project during the current viva.
+Provide a clear "Change Project" action.
+
+MAIN EXTENSION UI
+-----------------
+Use a compact examiner dashboard, preferably a side panel or floating panel that does not block the student's application.
+
+Suggested sections/tabs:
+
+1. TIMER
+2. START / GREETING
+3. PROJECT
+4. RUBRICS
+5. WORKFLOW
+6. THEORY
+7. CODING
+8. GITHUB
+9. FEEDBACK
+10. NOTES
+
+The extension should be usable with keyboard and mouse.
+
+PRIMARY QUICK ACTIONS
+---------------------
+Top-level buttons:
+- Start Viva
+- Pause Timer
+- Reset Timer
+- Select Project
+- YES ALL
+- NO ALL
+- Clear All / Reset Rubrics
+- Jump to Current Stage
+
+Bottom sticky action:
+- SELECT ALL NO
+
+Also provide:
+- Mark All Yes
+- Mark All No
+- Clear All
+- Confirm/Apply
+
+Do not make accidental bulk marking easy without a visible action.
+
+RUBRIC MANAGEMENT
+-----------------
+The extension should read/operate on the portal's existing rubric radio buttons.
+
+For every rubric display:
+- rubric number
+- short rubric title
+- full/short description
+- YES button/state
+- NO button/state
+- suggested verification question(s)
+- optional examiner note
+
+The extension should visually show:
+- YES = selected
+- NO = selected
+- unanswered = pending
+
+At the top show:
+- Total rubrics
+- Yes count
+- No count
+- Unanswered count
+
+Example:
+Rubrics: 30
+Yes: 22
+No: 5
+Pending: 3
+
+Clicking YES/NO in the extension should update the corresponding portal radio input.
+
+If direct DOM manipulation is unreliable, use actual .click() on the radio or dispatch the events required by the portal.
+
+RUBRIC DATA MODEL
+-----------------
+Keep rubric content in a separate data/config module rather than hardcoding it throughout UI code.
+
+Suggested structure:
+
+project:
+  id
+  name
+  rubrics: []
+  workflowQuestions: []
+  theoryCategories: {}
+  codingQuestions: {}
+
+rubric:
+  id
+  title
+  description
+  verificationQuestions: []
+  stage
+  tags
+
+This makes it easy to add another project later.
+
+TREKKING MANAGEMENT RUBRICS
+---------------------------
+Use the exact rubric concepts supplied by the examiner:
+
+1. Application runs within 10 minutes.
+2. Allowed framework/tech stack.
+3. User model/table stores Admin, Trek Staff, User.
+4. Admin dashboard shows total treks, users/staff, bookings.
+5. Admin can create/manage trek routes.
+6. Admin can approve trek staff registration.
+7. Admin can assign staff to treks.
+8. Admin can view all bookings.
+9. Admin can search users, staff, and treks.
+10. Admin can blacklist/deactivate users/staff.
+11. Trek staff can register/login.
+12. Trek staff dashboard shows assigned treks and registered users per trek.
+13. Trek staff can view/manage participant list.
+14. Trek staff can update trek slots/status, including started/completed.
+15. User can register/login.
+16. User dashboard shows available treks, booked treks, trek status and search.
+17. User can book a trek.
+18. User can view booking status.
+19. User can view trekking history.
+20. User can edit profile.
+21. Application prevents overbooking.
+22. Only assigned staff can manage a trek.
+23. User can book only when trek status is Open.
+24. Admin can view complete booking history for each user.
+25. Student can explain application flow and locate components/code.
+26. Theory question 1.
+27. Theory question 2.
+28. Theory question 3.
+29. Student can make small frontend change.
+30. Student can make small backend change.
+
+For the first 24 rubrics, provide verification suggestions.
+Rubrics 25–30 are evaluated in later viva stages but should still appear in the dashboard.
+
+PLACEMENT PORTAL RUBRICS
+------------------------
+The current source material for the example Placement Hustler describes:
+- Admin / Placement Cell
+- Company
+- Student
+- Vue 3 frontend
+- Flask backend
+- SQLite + SQLAlchemy
+- JWT
+- Redis caching
+- Celery background tasks
+
+Project flow:
+Company registers
+→ Admin approves company
+→ Company creates drive
+→ Admin approves drive
+→ Student browses/applies
+→ Company shortlists/interviews/offers
+→ Placement record
+→ Student can access/print offer letter
+
+The extension should contain a Placement Portal rubric configuration based on the actual official rubric for that project if supplied by the course. Do NOT invent official scoring criteria if they have not been supplied.
+
+The attached example material can be used to generate project-specific question suggestions, but the official rubric must remain the source of truth.
+
+STAGE 1 — GREETING
+------------------
+Create a greeting bank with at least 10 variants.
+
+Examples:
+
+1.
+"Hello, good morning/afternoon/evening. I’m your examiner for today’s viva. We’ll first verify your setup and identity, then you’ll run and demonstrate your project. After that I’ll ask technical questions and give you small coding tasks."
+
+2.
+"Good morning/afternoon/evening. Let’s begin with the required setup and identity verification. After that we’ll run your submitted project and proceed through the viva."
+
+3.
+"Hello. I’ll be conducting your viva today. We’ll follow a fixed process: setup and verification, project demonstration, rubric verification, theory, and practical coding."
+
+4.
+"Good morning/afternoon/evening. Please keep your project ready. We’ll first complete the camera and ID verification, then move to the application."
+
+5.
+"Hello. Before we begin the technical evaluation, I’ll verify your two-device setup and identity. Then we’ll start the project."
+
+Add at least 5 more similar professional/simple greetings.
+
+GREETING UI:
+- Show one random greeting when Start Viva is clicked.
+- Button: "New Greeting"
+- Button: "Copy"
+- Do not repeat the same greeting twice in a row.
+- Optional: "Mark as Used" so examiner can avoid repetition.
+
+STAGE 1 — SETUP SCRIPT
+----------------------
+Suggested prompts:
+
+Two-device:
+"Please join with your second device as well. Keep the laptop for the project and use the phone as the second camera. Please turn on the camera on both devices."
+
+ID:
+"Please show your valid ID card to the camera for verification."
+
+Project:
+"Please open the VivaWorkflow portal and download the project submitted for this viva."
+
+Run timer:
+"Please start running the submitted project now. You have the required 10-minute window."
+
+At approximately 7 minutes:
+"You have about three minutes remaining for the application to start. Please focus on getting the submitted project running."
+
+At 10 minutes:
+"The application has not started within the required 10-minute window. The viva instructions are strict on this requirement, so I normally have to stop here."
+
+If examiner chooses discretion:
+"I’m allowing a little additional troubleshooting at my discretion. Please understand this is an exception to the normal time limit."
+
+At 15–20 minutes:
+"We have already gone beyond the normal troubleshooting period and the application is still not running. I’m going to stop the viva here."
+
+Add quick-copy buttons for each script.
+
+STAGE 2 — PRESENTATION / RUBRIC VERIFICATION
+--------------------------------------------
+At 10 minutes show:
+"DEMO + RUBRICS — 10 MINUTES"
+
+Suggested opening:
+"Your application is running. Please give me a short overview of your project and demonstrate the main workflows. I may interrupt to verify individual rubric points."
+
+For each rubric, allow:
+- Show question
+- Copy question
+- Mark YES
+- Mark NO
+- Add note
+- Skip
+
+Rubric suggestion questions should be short and evidence-oriented.
+
+Example trekking questions:
+
+Rubric 3:
+"Show me the user model/table and explain how Admin, Trek Staff and User are represented."
+
+Rubric 4:
+"Please open the admin dashboard and show me the total treks, users/staff and bookings."
+
+Rubric 6:
+"Show me a pending trek staff registration and demonstrate how the admin approves it."
+
+Rubric 7:
+"Show me how an admin assigns a staff member to a trek."
+
+Rubric 17:
+"Please demonstrate the complete user booking flow."
+
+Rubric 21:
+"How does your application prevent a booking when no slots are available? Show me where this is enforced."
+
+Rubric 22:
+"What prevents an unassigned staff member from managing another trek? Show me the implementation."
+
+Rubric 23:
+"What happens if a user tries to book a trek that is not Open?"
+
+The extension should allow a question to be shown without automatically changing the rubric.
+
+WORKFLOW UNDERSTANDING
+----------------------
+Provide a dedicated "Workflow" card.
+
+Primary question:
+"Pick one important action in your project. Starting from the user action in the frontend, explain the complete flow: which frontend code runs, which API is called, which backend function receives it, what database operation happens, what validation is performed, and how the response comes back to the UI."
+
+Follow-ups:
+- "Show me the exact frontend file/function."
+- "Show me the backend endpoint."
+- "Which database model/table is involved?"
+- "Where is the validation implemented?"
+- "How does the response reach the UI?"
+
+Provide:
+- Question
+- Follow-up 1
+- Follow-up 2
+- Follow-up 3
+- Result: UNDERSTOOD / NOT UNDERSTOOD
+- Notes
+
+Do not automatically convert this result into a rubric mark.
+
+STAGE 3 — GITHUB
+----------------
+Provide a GitHub checklist:
+
+[ ] Repository URL obtained
+[ ] Repository accessible
+[ ] Course team/examiner collaborator requirement satisfied
+[ ] Repository contains submitted project
+[ ] Repository code matches demonstrated project
+[ ] No prohibited post-deadline changes
+[ ] Relevant commit history checked
+[ ] Notes recorded
+
+Prompt:
+"Please share the GitHub repository associated with the submitted project."
+
+Invalid repository prompt:
+"The repository does not appear to satisfy the submission requirements. I’m recording the issue as part of the viva verification."
+
+Do not make GitHub validation automatic unless the portal provides an API and the extension is explicitly configured to use it.
+
+STAGE 4 — THEORY QUESTIONS
+--------------------------
+The extension should have a theory question bank.
+
+Categories:
+1. Frontend / Vue / JavaScript
+2. Backend / Flask / Python
+3. Database / SQL / SQLAlchemy
+4. Authentication / JWT
+5. REST API / HTTP
+6. Security / Authorization
+7. Architecture / Project workflow
+8. Caching / Redis
+9. Async / Celery
+10. General full-stack concepts
+
+Each category should contain multiple questions.
+
+The examiner should be able to:
+- Select one or more categories
+- "Random 3"
+- "Generate 3 from different categories"
+- "Next question"
+- "Copy question"
+- Mark RIGHT
+- Mark WRONG
+- Mark PARTIAL
+- Add note
+- Reveal expected answer/core points
+- Avoid repeating questions in the same viva
+
+IMPORTANT:
+The rubric specifically asks for 3 theory questions.
+The UI should visibly show:
+Theory: 0/3
+Theory: 1/3
+Theory: 2/3
+Theory: 3/3
+
+DEFAULT RULE:
+Generate exactly 3 questions from 3 different categories unless examiner manually changes selection.
+
+QUESTION DIFFICULTY:
+- Basic
+- Intermediate
+- Project-specific
+
+Prefer project-specific questions because they test actual understanding.
+
+GENERIC THEORY EXAMPLES:
+
+DATABASE:
+"What is an ORM, and why would you use SQLAlchemy instead of writing raw SQL everywhere?"
+
+"Why is a foreign key used?"
+
+"What does db.session.commit() do?"
+
+FLASK:
+"What is a Flask Blueprint and why would you use it?"
+
+"What is the difference between a route and a service/business-logic function?"
+
+"Why should backend validation exist even when the frontend validates input?"
+
+VUE:
+"What is reactivity in Vue?"
+
+"What is the difference between data, computed and methods in Vue?"
+
+"What is v-model used for?"
+
+JWT:
+"What is the difference between authentication and authorization?"
+
+"Why is frontend route protection not sufficient for security?"
+
+"Where is the JWT sent with an API request?"
+
+REST:
+"What is the difference between GET, POST and PUT/PATCH?"
+
+"What does HTTP 401 mean? What about 403?"
+
+ASYNC:
+"Why would you use Celery instead of running a long task inside a Flask request?"
+
+REDIS:
+"What problem does caching solve?"
+
+"What can happen if cache invalidation is missing?"
+
+QUESTION RESULT BEHAVIOUR:
+If RIGHT:
+Show subtle green "Correct" state.
+Allow next question.
+
+If WRONG:
+Show neutral "Incorrect" state.
+Optionally reveal expected core concepts.
+Do not expose score prediction.
+
+If PARTIAL:
+Allow examiner note.
+
+Never automatically mark rubric 26/27/28 unless examiner explicitly clicks the corresponding YES/NO.
+
+STAGE 5 — CODING QUESTIONS
+--------------------------
+Create two separate coding sections:
+
+A. FRONTEND
+B. BACKEND
+
+The extension should suggest small, project-relevant changes that can realistically be completed during the final 10-minute block.
+
+FRONTEND QUESTION TYPES:
+- add a field already present in API response
+- change/display a status
+- add simple search/filter
+- add loading state
+- add disabled state
+- change button behaviour
+- add simple conditional rendering
+- modify form validation
+- display a computed value
+- update a Vue component
+
+Example:
+"Add a small label showing the current booking/placement status beside the existing record."
+
+Example:
+"Add a search filter to the existing list without changing the backend."
+
+BACKEND QUESTION TYPES:
+- add validation
+- add a response field
+- add simple filter
+- return correct 4xx status
+- add a business-rule check
+- modify a database query
+- change an endpoint response
+- add a small helper function
+
+Example:
+"Modify the existing booking endpoint so it rejects the request when the trek is not Open."
+
+Example:
+"Add validation so an empty required field returns HTTP 400."
+
+CODING UI:
+Show:
+Coding time remaining
+Frontend question
+Backend question
+
+Buttons:
+- New Frontend Question
+- New Backend Question
+- Copy
+- Student Completed
+- Student Could Not Complete
+- Partial
+- Notes
+
+The extension must NOT edit the student's code automatically.
+
+RESULTS:
+Frontend: SUCCESS / PARTIAL / FAILED
+Backend: SUCCESS / PARTIAL / FAILED
+
+The examiner separately decides rubric 29 and 30.
+
+STAGE TIMER
+-----------
+The timer should have three stages:
+
+STAGE A:
+0–10 minutes
+Label: SETUP / RUN
+
+STAGE B:
+10–20 minutes
+Label: DEMO / RUBRICS
+
+STAGE C:
+20–30 minutes
+Label: GITHUB / THEORY / CODING
+
+At stage transitions:
+Show a small notification.
+
+At 10 minutes:
+"Move to presentation/rubrics."
+
+At 20 minutes:
+"Move to GitHub, theory and coding."
+
+At 27 minutes:
+"3 minutes remaining."
+
+At 29 minutes:
+"1 minute remaining — finish feedback and close."
+
+At 30 minutes:
+"VIVA TIME COMPLETE"
+
+Allow examiner to continue manually if needed, but visibly indicate overtime.
+
+QUESTION BANK ARCHITECTURE
+--------------------------
+Keep all question content in JSON/JS data files.
+
+Suggested:
+
+src/
+  data/
+    greetings.js
+    projects/
+      trekking.js
+      placement.js
+    theory/
+      frontend.js
+      backend.js
+      database.js
+      jwt.js
+      rest.js
+      security.js
+      redis.js
+      celery.js
+    coding/
+      frontend.js
+      backend.js
+    feedback.js
+
+Avoid putting all content into one giant component.
+
+QUESTION OBJECT:
+{
+  id: "db-001",
+  category: "database",
+  difficulty: "intermediate",
+  question: "...",
+  expected: [
+    "...",
+    "..."
+  ],
+  followUps: [
+    "...",
+    "..."
+  ],
+  projects: ["trekking", "placement"]
+}
+
+GREETING OBJECT:
+{
+  id: "g-001",
+  text: "...",
+  stage: "opening"
+}
+
+RUBRIC OBJECT:
+{
+  id: 1,
+  project: "trekking",
+  title: "...",
+  description: "...",
+  verificationQuestions: ["..."],
+  stage: "demo"
+}
+
+LOCAL STATE
+----------
+For the current viva store:
+- selected project
+- timer state
+- current stage
+- rubric YES/NO/unanswered states
+- theory question results
+- workflow result
+- frontend coding result
+- backend coding result
+- examiner notes
+- questions already shown
+
+Do not persist student-sensitive information permanently by default.
+
+If persistence is needed, use session storage/local storage only with explicit configuration.
+
+RESET VIVA
+----------
+Provide a "Reset Viva" action.
+
+Confirmation:
+"Reset current viva? This clears the extension's current selections and notes."
+
+Reset:
+- timer
+- project
+- rubric state in extension
+- question history
+- theory results
+- coding results
+- notes
+
+IMPORTANT:
+If resetting extension state does not reset the portal's actual radio buttons, clearly warn the examiner.
+
+PORTAL SYNCHRONIZATION
+----------------------
+The extension should keep its UI synchronized with the portal.
+
+If the examiner changes a portal radio manually:
+- extension should detect the change using event listeners or MutationObserver where appropriate
+- update its displayed YES/NO state
+
+If extension changes a radio:
+- portal must receive the appropriate event
+
+Avoid excessive MutationObserver usage. Observe only the relevant rubric container if possible.
+
+SELECT ALL NO
+-------------
+A prominent bottom button:
+"SELECT ALL NO"
+
+On click:
+- select all rubric radio inputs ending in o2
+- update extension state
+- update portal state
+- show confirmation:
+"All rubrics marked NO."
+
+Provide "SELECT ALL YES" too.
+
+Never make SELECT ALL NO happen accidentally.
+
+Also provide:
+"Clear All Rubrics"
+
+If radio groups require an explicit click event, implement that correctly.
+
+NO NETWORK DEPENDENCY FOR QUESTION BANK
+---------------------------------------
+Question/greeting/rubric data should work offline once the extension is installed.
+
+No external AI API is required for the MVP.
+
+Do not add OpenAI/Gemini/etc. merely to generate questions dynamically.
+A curated question bank is more predictable for a timed viva.
+
+OPTIONAL FUTURE FEATURE:
+AI question generation can be added later, but it must not replace the curated bank.
+
+DESIGN
+------
+Style:
+- professional
+- compact
+- high information density
+- readable during a live viva
+- not flashy
+- dark/light theme if easy
+- clear stage colors
+- large enough buttons for quick clicking
+- sticky timer
+- sticky YES/NO controls
+- no unnecessary animations
+
+Suggested top:
+[Timer] [Stage] [Project] [Reset]
+
+Rubrics view:
+[Progress]
+[YES ALL] [NO ALL] [CLEAR]
+
+Each rubric:
+# | short title | YES | NO | Question
+
+Bottom:
+[SELECT ALL NO]
+
+KEYBOARD SHORTCUTS
+------------------
+Optional but useful:
+
+Ctrl+Shift+1 = Setup
+Ctrl+Shift+2 = Rubrics
+Ctrl+Shift+3 = Theory
+Ctrl+Shift+4 = Coding
+
+Y = mark selected/current rubric YES
+N = mark selected/current rubric NO
+Space = next question
+
+Do not intercept shortcuts when the examiner is typing in an input/textarea.
+
+MVP SCOPE
+---------
+Finish in this order:
+
+PHASE 1 — Portal control
+1. Detect rubric radio buttons.
+2. Build YES ALL.
+3. Build NO ALL.
+4. Build CLEAR.
+5. Sync extension state with portal.
+6. Test on actual VivaWorkflow page.
+
+PHASE 2 — Timer
+7. 30-minute timer.
+8. Three stages.
+9. Stage transition notifications.
+10. Pause/reset.
+
+PHASE 3 — Project/rubric system
+11. Project selector.
+12. Trekking rubric data.
+13. Placement rubric data from official source.
+14. Rubric progress.
+15. Rubric-specific questions.
+16. Examiner notes.
+
+PHASE 4 — Question assistant
+17. Greeting bank.
+18. Workflow questions.
+19. Theory question bank.
+20. Random 3 from different categories.
+21. Right/wrong/partial state.
+22. Coding question bank.
+
+PHASE 5 — Polish
+23. GitHub checklist.
+24. Feedback suggestion bank.
+25. Keyboard shortcuts.
+26. Reset.
+27. Accessibility.
+28. Error handling.
+29. Test with multiple portal states.
+30. Package extension.
+
+IMPORTANT IMPLEMENTATION RULES
+------------------------------
+1. First inspect the existing extension/project and portal DOM before writing large amounts of code.
+2. Do not rewrite the project unnecessarily.
+3. Keep the question/rubric data separate from UI logic.
+4. Use modular components.
+5. Use descriptive names.
+6. Do not hardcode only one student's project.
+7. Project selection must determine the content.
+8. The portal remains the source of truth for rubric radio selections.
+9. The extension is a helper UI, not a replacement portal.
+10. Avoid storing unnecessary student data.
+11. Handle portal DOM changes gracefully.
+12. Show useful error messages when the expected radio inputs are not found.
+13. Add a "Re-scan Rubrics" button.
+14. Show detected rubric count, e.g. "Detected 30 rubrics."
+15. If detected count is unexpected, warn:
+"Expected 30 rubrics but detected X. Please verify the portal before using bulk actions."
+16. Never silently apply bulk actions when the DOM is unexpected.
+17. Make selectors configurable in one place.
+
+VALIDATION / TEST CASES
+-----------------------
+Test:
+
+1. Portal has all 30 rubrics.
+2. Portal has no rubrics.
+3. Portal loads slowly.
+4. Rubrics load dynamically.
+5. YES ALL works.
+6. NO ALL works.
+7. Clear works.
+8. Extension changes portal selection.
+9. Portal manual change updates extension.
+10. Project switch changes questions.
+11. Timer survives panel re-render.
+12. Reset clears extension state.
+13. Student question history prevents immediate duplicate.
+14. Theory shows exactly 3 questions by default.
+15. Theory questions come from different categories.
+16. Coding questions are project-relevant.
+17. Examiner can add notes.
+18. Unexpected portal DOM does not cause destructive actions.
+19. Keyboard shortcuts don't interfere with typing.
+20. Extension works after page refresh according to the intended session behaviour.
+
+CURSOR AI — HOW TO BUILD IT
+---------------------------
+Use Cursor Agent mode.
+
+Do NOT ask Cursor to build everything blindly in one pass.
+
+Use this sequence:
+
+PROMPT 1 — ANALYSE
+------------------
+"Read the entire existing extension/project. Do not modify files yet.
+
+Understand:
+1. extension architecture
+2. manifest
+3. content scripts
+4. popup/side panel
+5. build system
+6. current permissions
+7. how the extension is injected into pages
+8. existing styling
+9. whether it already has React/Vue/plain JS
+10. likely VivaWorkflow portal DOM integration points
+
+Then inspect the actual portal DOM logic represented by:
+document.querySelectorAll('input[type="radio"][id$="o2"]')
+and
+document.querySelectorAll('input[type="radio"][id$="o1"]')
+
+Determine whether .checked=true is enough or whether click/input/change events are required.
+
+Do not change anything yet.
+
+Return:
+- architecture summary
+- files that should change
+- files that should be created
+- risks
+- implementation plan
+- exact portal integration strategy."
+
+PROMPT 2 — PORTAL RUBRIC CONTROL
+-------------------------------
+"Implement only the portal rubric integration and quick controls.
+
+Requirements:
+- detect all rubric radio inputs
+- id ending o1 = YES
+- id ending o2 = NO
+- YES ALL
+- NO ALL
+- CLEAR ALL
+- Re-scan
+- detected rubric count
+- warning if detected count is not 30
+- extension state synced with portal
+- portal changes reflected in extension
+- extension changes reflected in portal
+- handle dynamically loaded rubrics
+- do not silently perform bulk actions if DOM is unexpected
+
+Do not implement question banks or timer yet.
+
+After implementation, test the logic and explain exactly which files changed."
+
+PROMPT 3 — TIMER + STAGES
+-------------------------
+"Implement the 30-minute viva timer.
+
+Stages:
+0-10 setup/run
+10-20 demo/rubrics
+20-30 github/theory/coding
+
+Add:
+- start
+- pause
+- reset
+- stage indicator
+- transition notifications
+- 7 minute warning
+- 10 minute transition
+- 20 minute transition
+- 27 minute warning
+- 29 minute warning
+- 30 minute completion
+
+Do not touch rubric data unnecessarily.
+
+Keep timer state independent from component re-renders."
+
+PROMPT 4 — DATA ARCHITECTURE
+----------------------------
+"Create a clean data-driven architecture for:
+- greetings
+- project definitions
+- rubrics
+- workflow questions
+- theory questions
+- frontend coding questions
+- backend coding questions
+- feedback phrases
+
+Create separate data files/modules.
+
+Projects:
+- trekking
+- placement
+
+Do not invent official Placement Portal scoring rubrics. Create a clearly marked placeholder until the official rubric is supplied.
+
+Use reusable schemas/types/interfaces where appropriate."
+
+PROMPT 5 — GREETING + PROJECT SELECTOR
+---------------------------------------
+"Implement:
+- random greeting
+- at least 10 greeting options
+- no immediate duplicate
+- copy button
+- new greeting button
+- project selector
+- current project indicator
+- change project button
+
+The selected project must control the question/rubric content."
+
+PROMPT 6 — RUBRIC DASHBOARD
+---------------------------
+"Build the rubric dashboard.
+
+Requirements:
+- list current project's rubrics
+- show number, title, description
+- YES/NO state
+- verification question
+- copy question
+- notes
+- progress counts
+- YES ALL
+- NO ALL
+- CLEAR
+- bottom sticky SELECT ALL NO
+- current stage indicator
+
+Do not automatically mark rubrics based on question results.
+Examiner must explicitly choose YES/NO."
+
+PROMPT 7 — WORKFLOW QUESTIONS
+-----------------------------
+"Add a workflow-understanding assistant.
+
+Show one primary project-specific workflow question plus follow-ups.
+
+Allow:
+- next
+- copy
+- understood
+- not understood
+- notes
+
+Do not automatically alter rubric 25."
+
+PROMPT 8 — THEORY ENGINE
+------------------------
+"Implement the theory question bank.
+
+Categories:
+frontend
+backend
+database
+jwt/auth
+REST/API
+security
+architecture
+redis/cache
+celery/async
+general
+
+Features:
+- category filter
+- difficulty filter
+- Random 3
+- exactly 3 from different categories by default
+- next
+- copy
+- right
+- wrong
+- partial
+- expected answer/core concepts
+- follow-ups
+- no immediate duplicates
+- theory progress 0/3 → 3/3
+
+Do not automatically mark rubric 26-28."
+
+PROMPT 9 — CODING ENGINE
+------------------------
+"Implement project-specific frontend and backend coding suggestion banks.
+
+Frontend:
+small Vue/JS/UI changes.
+
+Backend:
+small Flask/Python/API/database changes.
+
+Features:
+- random question
+- next
+- copy
+- success
+- partial
+- failed
+- notes
+
+Keep tasks achievable within approximately 3-4 minutes each.
+
+Do not modify student code automatically."
+
+PROMPT 10 — GITHUB + FEEDBACK
+----------------------------
+"Add:
+- GitHub verification checklist
+- repository URL note field
+- feedback suggestion bank
+- performance combinations:
+  good presentation / weak theory
+  strong theory / weak practical
+  good frontend / weak backend
+  good backend / weak frontend
+  good workflow / weak theory
+  good project / weak security
+  strong overall
+
+Feedback must be neutral and must not reveal a predicted score."
+
+PROMPT 11 — FINAL UX
+--------------------
+"Now integrate all modules into one compact examiner dashboard.
+
+Requirements:
+- timer always visible
+- project always visible
+- current stage always visible
+- rubric progress visible
+- theory progress visible
+- coding progress visible
+- quick bulk controls accessible
+- no excessive scrolling
+- keyboard shortcuts
+- copy buttons
+- notes
+- reset
+- clear error states
+
+Do not make the UI flashy. Optimize for a live 30-minute viva."
+
+PROMPT 12 — TEST + HARDEN
+-------------------------
+"Perform a full code review.
+
+Check:
+- race conditions with dynamic portal DOM
+- event dispatch correctness
+- MutationObserver cleanup
+- timer cleanup
+- duplicate event listeners
+- state synchronization
+- unexpected rubric count
+- extension permissions
+- XSS risks from question content
+- local storage/session storage usage
+- keyboard shortcut conflicts
+- accessibility
+- build errors
+- console errors
+
+Do not rewrite working code unnecessarily.
+
+Give me:
+1. bugs found
+2. fixes made
+3. remaining risks
+4. manual test plan."
+
+FINAL CURSOR PROMPT
+-------------------
+"Act as a senior browser-extension engineer reviewing the completed VivaWorkflow Examiner Assistant.
+
+The extension's purpose is to help an examiner conduct a strict 30-minute full-stack project viva.
+
+Review the entire project against this specification.
+
+The critical path is:
+START
+→ greeting
+→ two-device/ID setup guidance
+→ 10-minute run timer
+→ project selection
+→ 10-minute demo/rubric verification
+→ GitHub
+→ workflow question
+→ exactly 3 theory questions
+→ frontend coding question
+→ backend coding question
+→ feedback
+→ end
+
+Critical portal integration:
+YES:
+document.querySelectorAll('input[type="radio"][id$="o1"]')
+NO:
+document.querySelectorAll('input[type="radio"][id$="o2"]')
+
+The extension must synchronize with the actual portal and use the portal's event model correctly.
+
+Do a final production-readiness audit.
+Fix only real issues.
+Do not add unnecessary dependencies or features.
+Then provide a concise changelog and manual QA checklist."
+
+HOW TO FINISH THE PROJECT
+-------------------------
+The fastest realistic route is:
+
+DAY/SESSION 1:
+- inspect current extension
+- make YES/NO/CLEAR work
+- verify on actual portal
+- add detected-count warning
+
+DAY/SESSION 2:
+- add 30-minute timer
+- add 3 stages
+- add project selector
+- add greeting bank
+
+DAY/SESSION 3:
+- add trekking rubric data
+- add official Placement rubric data
+- add rubric questions
+- add progress/notes
+
+DAY/SESSION 4:
+- add theory engine
+- add coding engine
+- add workflow assistant
+
+DAY/SESSION 5:
+- add GitHub checklist
+- add feedback
+- polish UI
+- test actual viva from beginning to end
+
+DO NOT START WITH:
+- AI-generated questions
+- cloud backend
+- database
+- login system
+- complex analytics
+- automatic grading
+- automatic GitHub scoring
+
+Those are distractions for this use case.
+
+THE MVP IS SUCCESSFUL IF:
+1. You open a student's viva.
+2. Select Placement or Trekking.
+3. Start 30-minute timer.
+4. Get a greeting immediately.
+5. Control portal rubrics without manually clicking 30 radios.
+6. See the right rubric-specific question.
+7. Track Yes/No/Pending.
+8. Get workflow question.
+9. Generate exactly 3 theory questions from different categories.
+10. Mark each right/wrong/partial.
+11. Get frontend and backend coding suggestions.
+12. Verify GitHub.
+13. Generate appropriate neutral feedback.
+14. Finish the viva within 30 minutes.
+
+MOST IMPORTANT DESIGN DECISION
+------------------------------
+Make the extension a "Viva Cockpit", not a giant form.
+
+The examiner should always know:
+- WHAT STAGE AM I IN?
+- HOW MUCH TIME IS LEFT?
+- WHICH PROJECT?
+- HOW MANY RUBRICS ARE VERIFIED?
+- WHAT SHOULD I ASK NEXT?
+- WHAT HAVE I ALREADY ASKED?
+- WHAT REMAINS?
+- WHAT DID THE STUDENT DO WELL/POORLY?
+
+The extension should remove cognitive load while leaving every actual assessment decision with the examiner.
+

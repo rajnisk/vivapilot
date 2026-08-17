@@ -1,0 +1,23 @@
+[
+  {
+    "id": "database-code-001",
+    "category": "database",
+    "prompt": "Add a simple filter to an existing SQLAlchemy query (by status or by foreign key) and return the filtered list from the current endpoint.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-code-002",
+    "category": "database",
+    "prompt": "Add a non-breaking field or column usage already present in the model to an existing response, for example exposing created_at or status.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-code-003",
+    "category": "database",
+    "prompt": "Write a count query on an existing table (bookings, applications, users) and return that count from an existing dashboard endpoint.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  }
+]

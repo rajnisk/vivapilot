@@ -1,0 +1,85 @@
+[
+  {
+    "id": "frontend-001",
+    "category": "frontend",
+    "difficulty": "basic",
+    "question": "What is reactivity in Vue?",
+    "expected": [
+      "State changes update the view",
+      "ref/reactive or Options data"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-002",
+    "category": "frontend",
+    "difficulty": "basic",
+    "question": "What is the difference between data, computed and methods in Vue?",
+    "expected": [
+      "data is state",
+      "computed is cached from state",
+      "methods run on call"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-003",
+    "category": "frontend",
+    "difficulty": "basic",
+    "question": "What is v-model used for?",
+    "expected": [
+      "Two-way binding on form inputs"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-004",
+    "category": "frontend",
+    "difficulty": "intermediate",
+    "question": "How does your Vue app call a Flask API? Show me the file and what happens on success and on error.",
+    "expected": [
+      "fetch/axios",
+      "Handles response and error"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-005",
+    "category": "frontend",
+    "difficulty": "intermediate",
+    "question": "How do you protect a frontend route so a logged-out user cannot open a dashboard page?",
+    "expected": [
+      "Router guard or similar",
+      "Knows this is not enough without backend checks"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-006",
+    "category": "frontend",
+    "difficulty": "project-specific",
+    "question": "Show me one list in your UI (treks, bookings, drives, or applications). Where does the data come from and how is it rendered?",
+    "expected": [
+      "API → component state → v-for or similar"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-007",
+    "category": "frontend",
+    "difficulty": "intermediate",
+    "question": "What is the difference between a Vue component’s template and a method that calls the backend?",
+    "expected": [
+      "Template renders UI",
+      "Method performs the request / side effect"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  }
+]

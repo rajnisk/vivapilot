@@ -1,0 +1,86 @@
+[
+  {
+    "id": "workflow-trekking-001",
+    "projectId": "trekking",
+    "rubricId": 25,
+    "text": "Starting from a user booking a trek, explain the complete flow through the frontend, backend and database. Show me where these components are implemented.",
+    "followUps": [
+      "Show me the exact frontend file/function.",
+      "Show me the backend endpoint.",
+      "Which database model/table is involved?"
+    ],
+    "active": true
+  },
+  {
+    "id": "workflow-trekking-002",
+    "projectId": "trekking",
+    "rubricId": 25,
+    "text": "Pick admin approval of a trek staff registration. Walk me from the admin click in the UI to the API, the backend function, the database update, and the response back to the dashboard.",
+    "followUps": [
+      "Where is authorization checked?",
+      "What happens if the staff record does not exist?"
+    ],
+    "active": true
+  },
+  {
+    "id": "workflow-trekking-003",
+    "projectId": "trekking",
+    "rubricId": 25,
+    "text": "Explain how the app prevents overbooking. Start from the user clicking Book and show me the frontend check, the API call, the backend validation, and the database constraint or query that enforces remaining slots.",
+    "active": true
+  },
+  {
+    "id": "workflow-trekking-004",
+    "projectId": "trekking",
+    "rubricId": 25,
+    "text": "A trek staff marks a trek as started or completed. Show me the UI action, the request, the backend handler, which fields are updated, and how the user dashboard later reflects that status.",
+    "active": true
+  },
+  {
+    "id": "workflow-trekking-005",
+    "projectId": "trekking",
+    "rubricId": 25,
+    "text": "Explain login for one role (user, trek staff, or admin). Show me the frontend form, the auth API, how the token or session is stored, and how a protected page decides who can access it.",
+    "active": true
+  },
+  {
+    "id": "workflow-placement-001",
+    "projectId": "placement",
+    "rubricId": 25,
+    "text": "Starting from a student applying for a placement drive, explain the complete flow through the frontend, backend and database. Show me where these components are implemented.",
+    "followUps": [
+      "Show me the exact frontend file/function.",
+      "Show me the backend endpoint.",
+      "Which database model/table is involved?"
+    ],
+    "active": true
+  },
+  {
+    "id": "workflow-placement-002",
+    "projectId": "placement",
+    "rubricId": 25,
+    "text": "Pick admin approval of a company registration. Walk me from the admin click in the UI to the API, the backend function, the database update, and the response back to the admin dashboard.",
+    "active": true
+  },
+  {
+    "id": "workflow-placement-003",
+    "projectId": "placement",
+    "rubricId": 25,
+    "text": "Explain how the app prevents a student from applying twice to the same drive. Show me the frontend behaviour, the API, and the backend/database check that enforces it.",
+    "active": true
+  },
+  {
+    "id": "workflow-placement-004",
+    "projectId": "placement",
+    "rubricId": 25,
+    "text": "A company shortlists or rejects a student. Show me the UI action, the request, the backend handler, which status field is updated, and how the student dashboard later shows that status.",
+    "active": true
+  },
+  {
+    "id": "workflow-placement-005",
+    "projectId": "placement",
+    "rubricId": 25,
+    "text": "Explain login for one role (student, company, or admin). Show me the frontend form, the auth API, how the JWT or session is stored, and how a protected Vue route or API rejects the wrong role.",
+    "active": true
+  }
+]

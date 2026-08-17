@@ -1,0 +1,86 @@
+[
+  {
+    "id": "database-001",
+    "category": "database",
+    "difficulty": "basic",
+    "question": "What is an ORM, and why would you use SQLAlchemy instead of writing raw SQL everywhere?",
+    "expected": [
+      "Maps tables to objects",
+      "Portability / maintainability"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-002",
+    "category": "database",
+    "difficulty": "basic",
+    "question": "Why is a foreign key used?",
+    "expected": [
+      "Relates rows across tables",
+      "Referential integrity"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-003",
+    "category": "database",
+    "difficulty": "basic",
+    "question": "What does db.session.commit() do?",
+    "expected": [
+      "Persists the current transaction",
+      "Without it changes may not be saved"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-004",
+    "category": "database",
+    "difficulty": "project-specific",
+    "question": "Show me your user model/table and explain how Admin, Staff/Company, and User/Student are represented.",
+    "expected": [
+      "Role field or separate tables",
+      "Can point to the model"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-005",
+    "category": "database",
+    "difficulty": "intermediate",
+    "question": "What is the difference between filter() and get() in SQLAlchemy, and when would you use each?",
+    "expected": [
+      "filter returns a query/set",
+      "get is by primary key"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-006",
+    "category": "database",
+    "difficulty": "project-specific",
+    "question": "Which table stores bookings or applications? What columns link it to the user and to the trek or drive?",
+    "expected": [
+      "Names the table",
+      "Foreign keys"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "database-007",
+    "category": "database",
+    "difficulty": "intermediate",
+    "question": "What happens if you add an object to the session but never commit? What about rollback?",
+    "expected": [
+      "Uncommitted changes are not durable",
+      "rollback undoes the transaction"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  }
+]

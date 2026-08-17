@@ -1,0 +1,52 @@
+{
+  "appdev1": {
+    "id": "appdev1",
+    "order": 1,
+    "label": "AppDev 1",
+    "banksRoot": "appdev1",
+    "rubricFingerprint": {
+      "any": ["trekking"],
+      "none": ["placement portal", "placement drive", "company registration"]
+    },
+    "projects": {
+      "trekking_v1": {
+        "id": "trekking_v1",
+        "label": "Trekking Management App V1",
+        "shortLabel": "Trekking V1",
+        "match": "trekking management app v1(?!\\d)",
+        "legacyType": "trekking",
+        "orSide": "left",
+        "questionIds": ["trekking_v1"]
+      }
+    }
+  },
+  "appdev2": {
+    "id": "appdev2",
+    "order": 2,
+    "label": "AppDev 2",
+    "banksRoot": "",
+    "rubricFingerprint": {
+      "any": ["placement portal", "placement drive", "company registration"]
+    },
+    "projects": {
+      "trekking_v2": {
+        "id": "trekking_v2",
+        "label": "Trekking Management App V2",
+        "shortLabel": "Trekking V2",
+        "match": "trekking management app v2(?!\\d)",
+        "legacyType": "trekking",
+        "orSide": "left",
+        "questionIds": ["trekking", "trekking_v2"]
+      },
+      "placement_v2": {
+        "id": "placement_v2",
+        "label": "Placement Portal App V2",
+        "shortLabel": "Placement V2",
+        "match": "placement portal app v2(?!\\d)",
+        "legacyType": "placement",
+        "orSide": "right",
+        "questionIds": ["placement", "placement_v2"]
+      }
+    }
+  }
+}

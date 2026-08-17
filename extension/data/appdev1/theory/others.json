@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ad1-jwt-001",
+    "category": "jwt",
+    "difficulty": "basic",
+    "question": "In Trekking Management App V1, what is the difference between authentication and authorization?",
+    "expected": ["Authn = who you are", "Authz = what you may do"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-rest-001",
+    "category": "rest",
+    "difficulty": "basic",
+    "question": "Which HTTP method should V1 use to create a booking, and which to fetch a user's bookings?",
+    "expected": ["POST create", "GET list"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-security-001",
+    "category": "security",
+    "difficulty": "intermediate",
+    "question": "Why must the V1 booking API check the logged-in user id instead of trusting a user id from the request body?",
+    "expected": ["Client can forge ids", "Use session/token identity"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-arch-001",
+    "category": "architecture",
+    "difficulty": "intermediate",
+    "question": "If trek status changes in the V1 database, which backend endpoint and which Vue list would you update so the UI stays correct?",
+    "expected": ["API contract", "Frontend consumes the field"],
+    "projects": ["trekking_v1"],
+    "active": true
+  }
+]

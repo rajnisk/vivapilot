@@ -1,0 +1,13 @@
+{
+  "name": "vivapilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Examiner cockpit for the VivaWorkflow portal.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "find extension -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "verify": "node scripts/verify-portal.mjs"
+  },
+  "license": "MIT"
+}

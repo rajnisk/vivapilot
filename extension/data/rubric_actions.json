@@ -1,0 +1,31 @@
+{
+  "25": {
+    "type": "workflow",
+    "source": "workflow_questions.json"
+  },
+  "26": {
+    "type": "theory",
+    "source": "theory",
+    "questionNumber": 1
+  },
+  "27": {
+    "type": "theory",
+    "source": "theory",
+    "questionNumber": 2
+  },
+  "28": {
+    "type": "theory",
+    "source": "theory",
+    "questionNumber": 3
+  },
+  "29": {
+    "type": "coding",
+    "category": "frontend",
+    "source": "coding/frontend.json"
+  },
+  "30": {
+    "type": "coding",
+    "category": "backend",
+    "source": "coding/backend.json"
+  }
+}

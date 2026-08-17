@@ -1,0 +1,60 @@
+[
+  {
+    "id": "frontend-code-001",
+    "category": "frontend",
+    "prompt": "Add a small label next to an existing record showing its current status (booking status, trek status, application status, or drive status) using a field already returned by the API.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-code-002",
+    "category": "frontend",
+    "prompt": "Add a simple search or filter box to an existing list (treks, bookings, drives, or applications) without changing the backend.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-code-003",
+    "category": "frontend",
+    "prompt": "Add a loading state on an existing fetch so the user sees a short message or disabled button while the API request is in progress.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-code-004",
+    "category": "frontend",
+    "prompt": "Disable the submit/book/apply button when a required form field is empty, and show a short validation message.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-code-005",
+    "category": "frontend",
+    "prompt": "Add simple conditional rendering: hide or show one existing action button based on a status already present in the component (for example Open vs Closed, or Applied vs Not applied).",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-code-006",
+    "category": "frontend",
+    "prompt": "Display a computed value on an existing page, such as the number of items in the current list or remaining slots, without adding a new API.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "frontend-code-007",
+    "category": "frontend",
+    "projectId": "trekking",
+    "prompt": "On the user trek list, show a small badge when a trek is not Open so it is obvious the user should not book it.",
+    "projects": ["trekking"],
+    "active": true
+  },
+  {
+    "id": "frontend-code-008",
+    "category": "frontend",
+    "projectId": "placement",
+    "prompt": "On the student drive list, show a small badge when the student has already applied so it is obvious they should not apply again.",
+    "projects": ["placement"],
+    "active": true
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ad1-frontend-001",
+    "category": "frontend",
+    "difficulty": "basic",
+    "question": "In the V1 Vue app, what is reactivity and why does changing remaining slots in data update the trek card?",
+    "expected": ["State changes update the view", "ref/reactive or Options data"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-frontend-002",
+    "category": "frontend",
+    "difficulty": "basic",
+    "question": "What is the difference between data, computed and methods when listing open treks in V1?",
+    "expected": ["data is state", "computed is cached from state", "methods run on call"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-frontend-003",
+    "category": "frontend",
+    "difficulty": "intermediate",
+    "question": "How would you hide the Book button in V1 when a trek is not Open, using a field already on the trek object?",
+    "expected": ["v-if / v-show on status", "Do not invent a new API"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-frontend-004",
+    "category": "frontend",
+    "difficulty": "intermediate",
+    "question": "Why is frontend-only route protection not enough for V1 admin pages?",
+    "expected": ["Client can be bypassed", "API must check role"],
+    "projects": ["trekking_v1"],
+    "active": true
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "backend-code-001",
+    "category": "backend",
+    "prompt": "Add validation so an empty required field on an existing POST endpoint returns HTTP 400 with a short error message.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-code-002",
+    "category": "backend",
+    "prompt": "Add one extra field to an existing API JSON response (a status string or a count) without breaking the current frontend.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-code-003",
+    "category": "backend",
+    "prompt": "Add a simple filter to an existing list endpoint, for example by status or by a query parameter already used in the project.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-code-004",
+    "category": "backend",
+    "prompt": "Return HTTP 403 from one existing endpoint when the caller’s role is not allowed, instead of silently doing the update.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-code-005",
+    "category": "backend",
+    "projectId": "trekking",
+    "prompt": "Modify the existing booking endpoint so it rejects the request when the trek is not Open or when no slots remain.",
+    "projects": ["trekking"],
+    "active": true
+  },
+  {
+    "id": "backend-code-006",
+    "category": "backend",
+    "projectId": "placement",
+    "prompt": "Modify the existing apply endpoint so it rejects a second application by the same student for the same drive.",
+    "projects": ["placement"],
+    "active": true
+  },
+  {
+    "id": "backend-code-007",
+    "category": "backend",
+    "prompt": "Add a small helper function used by an existing endpoint (for example normalizing a status string or checking a role) and call it from that endpoint.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "backend-code-008",
+    "category": "backend",
+    "prompt": "Change an existing query so it returns only records for the current user or company, and explain how that prevents leaking other people’s data.",
+    "projects": ["trekking", "placement"],
+    "active": true
+  }
+]

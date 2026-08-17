@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ad1-backend-001",
+    "category": "backend",
+    "difficulty": "basic",
+    "question": "In Trekking Management App V1, what is the difference between a route handler and a function that contains booking business rules?",
+    "expected": ["Route receives HTTP", "Business rules should not live only in the route"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-backend-002",
+    "category": "backend",
+    "difficulty": "intermediate",
+    "question": "Why should the V1 backend still validate trek slots even if the Vue page already checks remaining slots?",
+    "expected": ["Client can be bypassed", "Server is the source of truth"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-backend-003",
+    "category": "backend",
+    "difficulty": "basic",
+    "question": "What does returning jsonify with a status code give you that returning a plain string does not?",
+    "expected": ["JSON response", "Clients need structured data and status"],
+    "projects": ["trekking_v1"],
+    "active": true
+  },
+  {
+    "id": "ad1-backend-004",
+    "category": "backend",
+    "difficulty": "intermediate",
+    "question": "How should a V1 booking endpoint reject a request when the trek is not open?",
+    "expected": ["Check status before insert", "Return 400/403 with a message"],
+    "projects": ["trekking_v1"],
+    "active": true
+  }
+]

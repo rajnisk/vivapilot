@@ -1,0 +1,121 @@
+[
+  {
+    "id": "jwt-001",
+    "category": "jwt",
+    "difficulty": "basic",
+    "question": "What is the difference between authentication and authorization?",
+    "expected": [
+      "Authn = who you are",
+      "Authz = what you may do"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "jwt-002",
+    "category": "jwt",
+    "difficulty": "intermediate",
+    "question": "Why is frontend route protection not sufficient for security?",
+    "expected": [
+      "Client can be bypassed",
+      "API must enforce access"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "jwt-003",
+    "category": "jwt",
+    "difficulty": "basic",
+    "question": "Where is the JWT sent with an API request, and what happens if it is missing or expired?",
+    "expected": [
+      "Authorization header",
+      "401 / re-login"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "rest-001",
+    "category": "rest",
+    "difficulty": "basic",
+    "question": "What is the difference between GET, POST and PUT/PATCH?",
+    "expected": [
+      "GET reads",
+      "POST creates",
+      "PUT/PATCH updates"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "rest-002",
+    "category": "rest",
+    "difficulty": "basic",
+    "question": "What does HTTP 401 mean? What about 403?",
+    "expected": [
+      "401 unauthenticated",
+      "403 authenticated but forbidden"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "redis-001",
+    "category": "redis",
+    "difficulty": "intermediate",
+    "question": "What problem does caching solve, and what can happen if cache invalidation is missing?",
+    "expected": [
+      "Faster repeated reads",
+      "Stale data if not invalidated"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "celery-001",
+    "category": "celery",
+    "difficulty": "intermediate",
+    "question": "Why would you use Celery instead of running a long task inside a Flask request?",
+    "expected": [
+      "Request would block / time out",
+      "Background worker"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "celery-002",
+    "category": "celery",
+    "difficulty": "project-specific",
+    "question": "Name one scheduled or user-triggered job in your project (report, reminder, or export) and where the Celery task is defined.",
+    "expected": [
+      "Names a real job",
+      "Can locate the task"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "security-001",
+    "category": "security",
+    "difficulty": "project-specific",
+    "question": "What prevents an unassigned staff member or the wrong company from managing another trek or drive? Show me the check.",
+    "expected": [
+      "Server-side ownership/role check"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  },
+  {
+    "id": "arch-001",
+    "category": "architecture",
+    "difficulty": "intermediate",
+    "question": "If I change a field in the database, which frontend file and which API response would you also need to update so the UI still works?",
+    "expected": [
+      "Understands contract between API and Vue"
+    ],
+    "projects": ["trekking", "placement"],
+    "active": true
+  }
+]
