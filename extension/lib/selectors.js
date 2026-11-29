@@ -22,7 +22,8 @@
     noRadios: 'input[type="radio"][id$="o2"]',
     finalSubmit: "#final-submit",
     expectedCount: 30,
+    expectedCounts: [30, 31],
   };
 
-  VP.HOST = /(^|\.)study\.iitm\.ac\.in$/i;
+  VP.HOST = /(^|\.)study\.iitm\.ac\.in$|^viva-workflow-[a-z0-9-]+\.a\.run\.app$/i;
 })();

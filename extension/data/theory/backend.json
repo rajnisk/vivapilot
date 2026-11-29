@@ -8,7 +8,7 @@
       "Groups related routes",
       "Keeps app factory / modules organized"
     ],
-    "projects": ["trekking", "placement"],
+    "projects": ["trekking", "exam_management"],
     "active": true
   },
   {

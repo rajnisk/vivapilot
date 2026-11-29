@@ -3,9 +3,9 @@
     "id": "ad1-database-001",
     "category": "database",
     "difficulty": "basic",
-    "question": "In V1, what is the relationship between User, Trek and Booking models?",
-    "expected": ["Booking links user and trek", "Foreign keys"],
-    "projects": ["trekking_v1"],
+    "question": "In V1, what is the relationship between Student, Examination Slot and Booking models?",
+    "expected": ["Booking links student and slot", "Foreign keys"],
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
@@ -14,25 +14,25 @@
     "difficulty": "basic",
     "question": "How would you query V1 bookings for the currently logged-in user only?",
     "expected": ["Filter by user_id", "Do not return other users' rows"],
-    "projects": ["trekking_v1"],
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-database-003",
     "category": "database",
     "difficulty": "intermediate",
-    "question": "Where should remaining trek slots live so overbooking cannot happen in V1?",
+    "question": "Where should remaining examination slot capacity live so overbooking cannot happen in V1?",
     "expected": ["Server/database check", "Not only a Vue computed"],
-    "projects": ["trekking_v1"],
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-database-004",
     "category": "database",
     "difficulty": "intermediate",
-    "question": "If I add a new column to the Trek table in V1, which API response and Vue page must also change?",
+    "question": "If I add a new column to the Examination or Slot table in V1, which API response and Vue page must also change?",
     "expected": ["Model, JSON, frontend field"],
-    "projects": ["trekking_v1"],
+    "projects": ["exam_booking_v1"],
     "active": true
   }
 ]

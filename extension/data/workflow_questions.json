@@ -44,10 +44,10 @@
     "active": true
   },
   {
-    "id": "workflow-placement-001",
-    "projectId": "placement",
+    "id": "workflow-exam-management-001",
+    "projectId": "exam_management",
     "rubricId": 25,
-    "text": "Starting from a student applying for a placement drive, explain the complete flow through the frontend, backend and database. Show me where these components are implemented.",
+    "text": "Starting from a student booking an examination slot, explain the complete flow through the frontend, backend and database.",
     "followUps": [
       "Show me the exact frontend file/function.",
       "Show me the backend endpoint.",
@@ -56,31 +56,31 @@
     "active": true
   },
   {
-    "id": "workflow-placement-002",
-    "projectId": "placement",
+    "id": "workflow-exam-management-002",
+    "projectId": "exam_management",
     "rubricId": 25,
-    "text": "Pick admin approval of a company registration. Walk me from the admin click in the UI to the API, the backend function, the database update, and the response back to the admin dashboard.",
+    "text": "Pick admin creating or managing an examination and rubric. Walk me from the admin UI action to the API, backend function, database update, and dashboard response.",
     "active": true
   },
   {
-    "id": "workflow-placement-003",
-    "projectId": "placement",
+    "id": "workflow-exam-management-003",
+    "projectId": "exam_management",
     "rubricId": 25,
-    "text": "Explain how the app prevents a student from applying twice to the same drive. Show me the frontend behaviour, the API, and the backend/database check that enforces it.",
+    "text": "Explain how the app prevents duplicate bookings for the same examination slot. Show me the frontend behaviour, API, and backend/database check.",
     "active": true
   },
   {
-    "id": "workflow-placement-004",
-    "projectId": "placement",
+    "id": "workflow-exam-management-004",
+    "projectId": "exam_management",
     "rubricId": 25,
-    "text": "A company shortlists or rejects a student. Show me the UI action, the request, the backend handler, which status field is updated, and how the student dashboard later shows that status.",
+    "text": "An examiner submits or reassigns marks. Show me the UI action, request, backend handler, rubric data update, and how student results are published.",
     "active": true
   },
   {
-    "id": "workflow-placement-005",
-    "projectId": "placement",
+    "id": "workflow-exam-management-005",
+    "projectId": "exam_management",
     "rubricId": 25,
-    "text": "Explain login for one role (student, company, or admin). Show me the frontend form, the auth API, how the JWT or session is stored, and how a protected Vue route or API rejects the wrong role.",
+    "text": "Explain login for one role (student, examiner, or admin). Show me the frontend form, auth API, session or token storage, and protected route/API role checks.",
     "active": true
   }
 ]

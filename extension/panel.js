@@ -37,7 +37,10 @@
     }
     const [active] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     if (active?.id) return active;
-    const matches = await chrome.tabs.query({ url: "*://*.study.iitm.ac.in/*" });
+    const matches = [
+      ...(await chrome.tabs.query({ url: "*://*.study.iitm.ac.in/*" })),
+      ...(await chrome.tabs.query({ url: "*://viva-workflow-*.run.app/*" })),
+    ];
     return matches[0] || null;
   }
 
@@ -100,10 +103,10 @@
     if (scan.detection?.conflict && !manual) state.session.detectionConflict = true;
     const keptAnswers = {};
     Object.values(state.session.rubrics || {}).forEach((r) => {
-      if (r.answer === "yes" || r.answer === "no") keptAnswers[r.portalId] = r.answer;
+      if (r.answer) keptAnswers[r.portalId] = r.answer;
     });
     VP.syncRubricsIntoSession(state.session, scan.rubrics, scan.student);
-    const portalHasAnswers = (scan.rubrics || []).some((r) => r.answer === "yes" || r.answer === "no");
+    const portalHasAnswers = (scan.rubrics || []).some((r) => r.answer != null);
     if (!portalHasAnswers) {
       Object.entries(keptAnswers).forEach(([id, answer]) => {
         if (state.session.rubrics[id]) state.session.rubrics[id].answer = answer;
@@ -120,10 +123,10 @@
     const before = {};
     Object.values(state.session.rubrics).forEach((r) => { before[r.portalId] = r.answer; });
     VP.syncRubricsIntoSession(state.session, scan.rubrics, scan.student);
-    const portalHasAnswers = (scan.rubrics || []).some((r) => r.answer === "yes" || r.answer === "no");
+    const portalHasAnswers = (scan.rubrics || []).some((r) => r.answer != null);
     if (!portalHasAnswers && !meta.event) {
       Object.entries(before).forEach(([id, answer]) => {
-        if ((answer === "yes" || answer === "no") && state.session.rubrics[id]) {
+        if (answer && state.session.rubrics[id]) {
           state.session.rubrics[id].answer = answer;
         }
       });
@@ -568,7 +571,7 @@
 
   async function restoreAnswersToPortal(session) {
     const answers = Object.values(session?.rubrics || {})
-      .filter((r) => r.portalId && (r.answer === "yes" || r.answer === "no"))
+      .filter((r) => r.portalId && r.answer)
       .map((r) => ({ portalId: r.portalId, answer: r.answer }));
     if (!answers.length) return { ok: true };
     return send({
@@ -771,14 +774,27 @@
         const names = (VP.projectsForCourse(session.course?.id) || []).map((p) => p.shortLabel || p.label).join(" or ");
         suggest = `<div class="asked">Select ${esc(names || "a project")} before asking.</div>`;
       }
-      const marks = locked
-        ? `<span class="btn sm ${answer === "yes" ? "on-yes" : ""}" aria-disabled="true">Yes</span>
-           <span class="btn sm ${answer === "no" ? "on-no" : ""}" aria-disabled="true">No</span>
-           ${answer ? "" : `<span class="muted">Pending</span>`}`
-        : `${action ? `<button class="btn sm ghost" data-act="ask">${esc(askLabel)}</button>` : ""}
-           ${action && last && !editing ? `<button class="btn sm ghost" data-act="edit-q">Edit</button>` : ""}
-           <button class="btn sm ${answer === "yes" ? "on-yes" : ""}" data-act="yes">Yes</button>
-           <button class="btn sm ${answer === "no" ? "on-no" : ""}" data-act="no">No</button>`;
+      const options = r.options || [];
+      const hasMultipleOptions = options.length > 2
+        || options.some((o) => !/^yes$/i.test(o.label) && !/^no$/i.test(o.label));
+      const optionMarks = options.map((o) => {
+        const selected = answer === o.label || answer === o.value;
+        return locked
+          ? `<span class="btn sm ${selected ? "on-yes" : ""}" aria-disabled="true">${esc(o.label)}</span>`
+          : `<button class="btn sm ${selected ? "on-yes" : ""}" data-act="option" data-answer="${esc(o.label)}">${esc(o.label)}</button>`;
+      }).join("");
+      const marks = hasMultipleOptions
+        ? `${!locked && action ? `<button class="btn sm ghost" data-act="ask">${esc(askLabel)}</button>` : ""}
+           ${!locked && action && last && !editing ? `<button class="btn sm ghost" data-act="edit-q">Edit</button>` : ""}
+           ${optionMarks}${answer ? "" : `<span class="muted">Pending</span>`}`
+        : locked
+          ? `<span class="btn sm ${answer === "yes" ? "on-yes" : ""}" aria-disabled="true">Yes</span>
+             <span class="btn sm ${answer === "no" ? "on-no" : ""}" aria-disabled="true">No</span>
+             ${answer ? "" : `<span class="muted">Pending</span>`}`
+          : `${action ? `<button class="btn sm ghost" data-act="ask">${esc(askLabel)}</button>` : ""}
+             ${action && last && !editing ? `<button class="btn sm ghost" data-act="edit-q">Edit</button>` : ""}
+             <button class="btn sm ${answer === "yes" ? "on-yes" : ""}" data-act="yes">Yes</button>
+             <button class="btn sm ${answer === "no" ? "on-no" : ""}" data-act="no">No</button>`;
       return `<div class="rubric" data-portal="${esc(r.portalId)}">
         <div><span class="num">#${r.number}</span><span class="title">${esc(r.title)}</span></div>
         ${suggest}
@@ -930,6 +946,7 @@
       else if (act === "proj") setProject(btn.dataset.id);
       else if (act === "yes") await mark(rubric.dataset.portal, "yes");
       else if (act === "no") await mark(rubric.dataset.portal, "no");
+      else if (act === "option") await mark(rubric.dataset.portal, btn.dataset.answer);
       else if (act === "ask") askQuestion(state.snapshot.rubrics.find((x) => x.portalId === rubric.dataset.portal));
       else if (act === "edit-q") startEdit(rubric.dataset.portal);
       else if (act === "save-q") saveEdit(rubric.dataset.portal);

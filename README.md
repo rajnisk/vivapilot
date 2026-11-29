@@ -14,7 +14,8 @@ Chrome: `chrome://extensions` → Developer mode → Load unpacked → select `b
 
 Firefox: `about:debugging` → Load Temporary Add-on → pick `build/manifest.json`.
 
-Open a viva page on `*.study.iitm.ac.in`, then use the toolbar popup → **Open cockpit**.
+Open a viva page on `*.study.iitm.ac.in` or a Viva Workflow Cloud Run host
+(`viva-workflow-*.a.run.app`), then use the toolbar popup → **Open cockpit**.
 
 ## Layout
 

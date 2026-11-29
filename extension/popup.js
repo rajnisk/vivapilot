@@ -1,5 +1,5 @@
 // Toolbar popup: persist [data-key] toggles, gate the cockpit on a VivaWorkflow tab.
-const HOST = /(^|\.)study\.iitm\.ac\.in$/i;
+const HOST = /(^|\.)study\.iitm\.ac\.in$|^viva-workflow-[a-z0-9-]+\.a\.run\.app$/i;
 
 const openBtn = document.getElementById("open");
 const statusEl = document.getElementById("status");

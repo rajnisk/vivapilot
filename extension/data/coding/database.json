@@ -3,7 +3,7 @@
     "id": "database-code-001",
     "category": "database",
     "prompt": "Add a simple filter to an existing SQLAlchemy query (by status or by foreign key) and return the filtered list from the current endpoint.",
-    "projects": ["trekking", "placement"],
+    "projects": ["trekking", "exam_management"],
     "active": true
   },
   {

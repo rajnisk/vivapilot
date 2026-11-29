@@ -5,18 +5,18 @@
     "label": "AppDev 1",
     "banksRoot": "appdev1",
     "rubricFingerprint": {
-      "any": ["trekking"],
-      "none": ["placement portal", "placement drive", "company registration"]
+      "any": ["examination", "examiner", "student dashboard", "course, exam"],
+      "none": ["placement portal", "placement drive", "company registration", "trekking"]
     },
     "projects": {
-      "trekking_v1": {
-        "id": "trekking_v1",
-        "label": "Trekking Management App V1",
-        "shortLabel": "Trekking V1",
-        "match": "trekking management app v1(?!\\d)",
-        "legacyType": "trekking",
+      "exam_management_v1": {
+        "id": "exam_management_v1",
+        "label": "Exam Management Portal V1",
+        "shortLabel": "Exam Management V1",
+        "match": "exam management(?: portal)? v1|examination management(?: portal)? v1",
+        "legacyType": "exam_management",
         "orSide": "left",
-        "questionIds": ["trekking_v1"]
+        "questionIds": ["exam_management", "exam_management_v1", "exam_booking", "exam_booking_v1"]
       }
     }
   },
@@ -26,7 +26,8 @@
     "label": "AppDev 2",
     "banksRoot": "",
     "rubricFingerprint": {
-      "any": ["placement portal", "placement drive", "company registration"]
+      "any": ["exam management", "examination management", "trekking management"],
+      "none": []
     },
     "projects": {
       "trekking_v2": {
@@ -35,17 +36,17 @@
         "shortLabel": "Trekking V2",
         "match": "trekking management app v2(?!\\d)",
         "legacyType": "trekking",
-        "orSide": "left",
+        "orSide": "right",
         "questionIds": ["trekking", "trekking_v2"]
       },
-      "placement_v2": {
-        "id": "placement_v2",
-        "label": "Placement Portal App V2",
-        "shortLabel": "Placement V2",
-        "match": "placement portal app v2(?!\\d)",
-        "legacyType": "placement",
-        "orSide": "right",
-        "questionIds": ["placement", "placement_v2"]
+      "exam_management_v2": {
+        "id": "exam_management_v2",
+        "label": "Exam Management V2",
+        "shortLabel": "Exam Management V2",
+        "match": "exam management(?: portal)? v2|examination management(?: portal)? v2",
+        "legacyType": "exam_management",
+        "orSide": "left",
+        "questionIds": ["exam_management", "exam_management_v2", "placement", "placement_v2"]
       }
     }
   }

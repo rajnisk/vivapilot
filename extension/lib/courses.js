@@ -12,18 +12,18 @@
       label: "AppDev 1",
       banksRoot: "appdev1",
       rubricFingerprint: {
-        any: ["trekking"],
-        none: ["placement portal", "placement drive", "company registration"],
+        any: ["exam management", "examination management", "examiner", "student dashboard"],
+        none: ["placement portal", "placement drive", "company registration", "trekking"],
       },
       projects: {
-        trekking_v1: {
-          id: "trekking_v1",
-          label: "Trekking Management App V1",
-          shortLabel: "Trekking V1",
-          match: "trekking management app v1(?!\\d)",
-          legacyType: "trekking",
+        exam_management_v1: {
+          id: "exam_management_v1",
+          label: "Exam Management Portal V1",
+          shortLabel: "Exam Management V1",
+          match: "exam management(?: portal)? v1|examination management(?: portal)? v1",
+          legacyType: "exam_management",
           orSide: "left",
-          questionIds: ["trekking_v1"],
+          questionIds: ["exam_management", "exam_management_v1", "exam_booking", "exam_booking_v1"],
         },
       },
     },
@@ -33,7 +33,8 @@
       label: "AppDev 2",
       banksRoot: "",
       rubricFingerprint: {
-        any: ["placement portal", "placement drive", "company registration"],
+        any: ["exam management", "examination management", "trekking management"],
+        none: [],
       },
       projects: {
         trekking_v2: {
@@ -42,17 +43,17 @@
           shortLabel: "Trekking V2",
           match: "trekking management app v2(?!\\d)",
           legacyType: "trekking",
-          orSide: "left",
+          orSide: "right",
           questionIds: ["trekking", "trekking_v2"],
         },
-        placement_v2: {
-          id: "placement_v2",
-          label: "Placement Portal App V2",
-          shortLabel: "Placement V2",
-          match: "placement portal app v2(?!\\d)",
-          legacyType: "placement",
-          orSide: "right",
-          questionIds: ["placement", "placement_v2"],
+        exam_management_v2: {
+          id: "exam_management_v2",
+          label: "Exam Management V2",
+          shortLabel: "Exam Management V2",
+          match: "exam management(?: portal)? v2|examination management(?: portal)? v2",
+          legacyType: "exam_management",
+          orSide: "left",
+          questionIds: ["exam_management", "exam_management_v2", "placement", "placement_v2"],
         },
       },
     },
@@ -80,17 +81,17 @@
 
   const rebuildLegacyProjects = () => {
     const trek = VP.projectById("trekking_v2");
-    const place = VP.projectById("placement_v2");
+    const exam = VP.projectById("exam_management_v2");
     VP.PROJECTS = {
       trekking: {
         id: "trekking",
         label: trek?.label || "Trekking Management V2",
         match: trek?._re || /trekking management app v2(?!\d)/i,
       },
-      placement: {
-        id: "placement",
-        label: place?.label || "Placement Portal V2",
-        match: place?._re || /placement portal app v2(?!\d)/i,
+      exam_management: {
+        id: "exam_management",
+        label: exam?.label || "Exam Management V2",
+        match: exam?._re || /exam management(?: portal)? v2|examination management(?: portal)? v2/i,
       },
     };
   };
@@ -235,6 +236,14 @@
       out.conflict = true;
     }
 
+    if (out.courseId === "unknown" && rubricCourses.length === 1 && hits.length === 0) {
+      const course = VP.courseById(rubricCourses[0]);
+      out.courseId = rubricCourses[0];
+      out.courseName = course?.label || "";
+      out.courseConfidence = "high";
+      out.projectConfidence = "none";
+    }
+
     if (
       out.courseId !== "unknown"
       && rubricCourses.length === 1
@@ -270,7 +279,10 @@
       return VP.projectById("trekking_v2")?.label || VP.PROJECTS?.trekking?.label || "Trekking Management V2";
     }
     if (projectType === "placement") {
-      return VP.projectById("placement_v2")?.label || VP.PROJECTS?.placement?.label || "Placement Portal V2";
+      return VP.projectById("exam_management_v2")?.label || VP.PROJECTS?.exam_management?.label || "Exam Management V2";
+    }
+    if (projectType === "exam_management") {
+      return VP.projectById("exam_management_v2")?.label || "Exam Management V2";
     }
     return raw || "Not selected";
   };
@@ -421,10 +433,13 @@
       const project = VP.projectById("trekking_v2");
       session.course = { id: "appdev2", name: VP.courseById("appdev2")?.label || "AppDev 2", detection: "automatic", confidence: "high" };
       session.project = { id: "trekking_v2", name: project?.label || "Trekking Management App V2", selection: "automatic", confidence: "high" };
-    } else if (legacy === "placement") {
-      const project = VP.projectById("placement_v2");
+    } else if (legacy === "placement" || legacy === "exam_management") {
+      const project = VP.projectById("exam_management_v2");
       session.course = { id: "appdev2", name: VP.courseById("appdev2")?.label || "AppDev 2", detection: "automatic", confidence: "high" };
-      session.project = { id: "placement_v2", name: project?.label || "Placement Portal App V2", selection: "automatic", confidence: "high" };
+      session.project = { id: "exam_management_v2", name: project?.label || "Exam Management V2", selection: "automatic", confidence: "high" };
+    } else if (legacy === "exam_booking") {
+      const project = VP.projectById("exam_management_v1");
+      session.course = { id: "appdev1", name: VP.courseById("appdev1")?.label || "AppDev 1", detection: "automatic", confidence: "high" };
     } else {
       session.course = { id: "appdev2", name: VP.courseById("appdev2")?.label || "AppDev 2", detection: "automatic", confidence: "low" };
       session.project = { id: "unknown", name: "", selection: "none", confidence: "none" };

@@ -156,7 +156,7 @@
     if (msg.type === "VP_RESTORE_ANSWERS") {
       applying = true;
       (msg.answers || []).forEach((row) => {
-        if (row?.portalId && (row.answer === "yes" || row.answer === "no" || row.answer === "clear")) {
+        if (row?.portalId && (row.answer === "clear" || row.answer != null)) {
           VP.markRubric(String(row.portalId), row.answer);
         }
       });

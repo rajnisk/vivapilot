@@ -8,7 +8,7 @@
       "Maps tables to objects",
       "Portability / maintainability"
     ],
-    "projects": ["trekking", "placement"],
+    "projects": ["trekking", "exam_management"],
     "active": true
   },
   {

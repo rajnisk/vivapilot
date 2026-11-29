@@ -136,6 +136,8 @@
         fullTitle: r.fullTitle,
         answer: r.answer,
         yesValue: r.yesValue,
+        noValue: r.noValue,
+        options: r.options || [],
         asked: prev.asked || [],
         currentQuestionId: prev.currentQuestionId || null,
       };
@@ -180,23 +182,42 @@
 
   VP.rubricSummary = (session) => {
     const rows = Object.values(session.rubrics || {});
-    let yes = 0, no = 0, pending = 0;
+    let yes = 0, no = 0, partial = 0, pending = 0;
     rows.forEach((r) => {
       if (r.answer === "yes") yes += 1;
       else if (r.answer === "no") no += 1;
-      else pending += 1;
+      else {
+        const m = String(r.answer || "").match(/^(\d+)\/(\d+)$/);
+        if (m) {
+          const n = Number(m[1]), d = Number(m[2]);
+          if (d > 0 && n === d) yes += 1;
+          else if (d > 0 && n === 0) no += 1;
+          else partial += 1;
+        } else pending += 1;
+      }
     });
     if (!rows.length) pending = 0;
-    return { total: rows.length, yes, no, pending, completed: yes + no };
+    return { total: rows.length, yes, no, partial, pending, completed: yes + no + partial };
   };
 
   VP.theoryCounts = (session) => {
     const rows = [26, 27, 28].map((n) => VP.rubricByNumber(session, n)).filter(Boolean);
     return {
       asked: rows.reduce((n, r) => n + (r.asked || []).length, 0),
-      correct: rows.filter((r) => r.answer === "yes").length,
-      partial: 0,
-      wrong: rows.filter((r) => r.answer === "no").length,
+      correct: rows.filter((r) => {
+        if (r.answer === "yes") return true;
+        const m = String(r.answer || "").match(/^(\d+)\/(\d+)$/);
+        return m && Number(m[1]) === Number(m[2]);
+      }).length,
+      partial: rows.filter((r) => {
+        const m = String(r.answer || "").match(/^(\d+)\/(\d+)$/);
+        return m && Number(m[1]) > 0 && Number(m[1]) < Number(m[2]);
+      }).length,
+      wrong: rows.filter((r) => {
+        if (r.answer === "no") return true;
+        const m = String(r.answer || "").match(/^(\d+)\/(\d+)$/);
+        return m && Number(m[1]) === 0;
+      }).length,
     };
   };
 

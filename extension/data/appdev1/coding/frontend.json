@@ -2,37 +2,37 @@
   {
     "id": "ad1-frontend-code-001",
     "category": "frontend",
-    "prompt": "On the V1 trek list, show a small badge when a trek is not Open so it is obvious the user should not book it.",
-    "projects": ["trekking_v1"],
-    "projectId": "trekking_v1",
+    "prompt": "On the V1 examination list, show a badge for a slot that is closed or full so the student cannot book it.",
+    "projects": ["exam_booking_v1"],
+    "projectId": "exam_booking_v1",
     "active": true
   },
   {
     "id": "ad1-frontend-code-002",
     "category": "frontend",
-    "prompt": "Add a simple search box to the V1 trek list that filters by trek name without changing the backend.",
-    "projects": ["trekking_v1"],
+    "prompt": "Add a search box to the V1 examination list that filters by examination name without changing the backend.",
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-frontend-code-003",
     "category": "frontend",
-    "prompt": "Add a loading state on the V1 booking submit so the Book button is disabled while the API request is in progress.",
-    "projects": ["trekking_v1"],
+    "prompt": "Add a loading state to the V1 examination booking submit so the Book button is disabled while the API request is in progress.",
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-frontend-code-004",
     "category": "frontend",
-    "prompt": "Disable the V1 Book button when a required field is empty and show a short validation message.",
-    "projects": ["trekking_v1"],
+    "prompt": "Disable the V1 Book button when required booking fields are empty and show a short validation message.",
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-frontend-code-005",
     "category": "frontend",
-    "prompt": "Display the number of treks currently shown on the V1 list page without adding a new API.",
-    "projects": ["trekking_v1"],
+    "prompt": "Display the number of examinations currently shown on the V1 list page without adding a new API.",
+    "projects": ["exam_booking_v1"],
     "active": true
   }
 ]

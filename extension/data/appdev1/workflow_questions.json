@@ -1,9 +1,9 @@
 [
   {
     "id": "ad1-workflow-001",
-    "projectId": "trekking_v1",
+    "projectId": "exam_booking_v1",
     "rubricId": 25,
-    "text": "Starting from a user booking a trek in Trekking Management App V1, explain the complete flow through the frontend, backend and database. Show me where these components are implemented.",
+    "text": "Starting from a student booking an examination slot in Examination Booking App V1, explain the complete flow through the frontend, backend and database.",
     "followUps": [
       "Show me the exact frontend file/function.",
       "Show me the backend endpoint.",
@@ -13,34 +13,38 @@
   },
   {
     "id": "ad1-workflow-002",
-    "projectId": "trekking_v1",
+    "projectId": "exam_booking_v1",
     "rubricId": 25,
-    "text": "Walk me through admin creating or managing a trek in V1: the UI action, the API, the backend function, and the database write.",
+    "text": "Walk me through an admin creating or managing an examination and rubric in V1: the UI action, API, backend function, and database write.",
     "followUps": [
       "Where is authorization checked?",
-      "What happens if the trek record does not exist?"
+      "What happens if the examination record does not exist?"
     ],
     "active": true
   },
   {
     "id": "ad1-workflow-003",
-    "projectId": "trekking_v1",
+    "projectId": "exam_booking_v1",
     "rubricId": 25,
-    "text": "Explain how V1 prevents overbooking. Start from the Book click and show the frontend check, the API, backend validation, and the database constraint or query.",
+    "text": "Explain how V1 prevents duplicate examination bookings. Start from the Book click and show the frontend, API, backend validation, and database constraint or query.",
     "active": true
   },
   {
     "id": "ad1-workflow-004",
-    "projectId": "trekking_v1",
+    "projectId": "exam_booking_v1",
     "rubricId": 25,
-    "text": "A trek is marked started or completed in V1. Show me the UI, the request, which fields are updated, and how the user dashboard later reflects that status.",
+    "text": "Explain login for one role in Examination Booking App V1. Show me the form, auth API, session or token storage, and protected-page access.",
     "active": true
   },
   {
     "id": "ad1-workflow-005",
-    "projectId": "trekking_v1",
-    "rubricId": 25,
-    "text": "Explain login for one role in Trekking Management App V1. Show me the form, the auth API, how the session or token is stored, and how a protected page decides access.",
+    "projectId": "exam_booking_v1",
+    "rubricId": 31,
+    "text": "Starting from a student booking an examination slot, show how V1 prevents overbooking beyond slot capacity.",
+    "followUps": [
+      "Where is capacity checked?",
+      "What database constraint or transaction prevents the race?"
+    ],
     "active": true
   }
 ]

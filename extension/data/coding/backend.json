@@ -3,7 +3,7 @@
     "id": "backend-code-001",
     "category": "backend",
     "prompt": "Add validation so an empty required field on an existing POST endpoint returns HTTP 400 with a short error message.",
-    "projects": ["trekking", "placement"],
+    "projects": ["trekking", "exam_management"],
     "active": true
   },
   {
@@ -38,9 +38,9 @@
   {
     "id": "backend-code-006",
     "category": "backend",
-    "projectId": "placement",
+    "projectId": "exam_management",
     "prompt": "Modify the existing apply endpoint so it rejects a second application by the same student for the same drive.",
-    "projects": ["placement"],
+    "projects": ["exam_management"],
     "active": true
   },
   {

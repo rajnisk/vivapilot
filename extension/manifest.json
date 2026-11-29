@@ -11,7 +11,8 @@
     "tabs"
   ],
   "host_permissions": [
-    "*://*.study.iitm.ac.in/*"
+    "*://*.study.iitm.ac.in/*",
+    "*://viva-workflow-z5snvc5h3q-el.a.run.app/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -22,7 +23,8 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.study.iitm.ac.in/*"
+        "*://*.study.iitm.ac.in/*",
+        "*://viva-workflow-z5snvc5h3q-el.a.run.app/*"
       ],
       "js": [
         "lib/selectors.js",

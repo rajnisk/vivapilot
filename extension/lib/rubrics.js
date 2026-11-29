@@ -15,10 +15,81 @@
   const group = (doc, portalId) =>
     [...doc.querySelectorAll(SEL.rubricGroup(portalId))];
 
-  const answerOf = (yesEl, noEl) => {
-    if (yesEl?.checked) return "yes";
-    if (noEl?.checked) return "no";
-    return null;
+  const answerOf = (yesEl, noEl, radios = []) => {
+    const selected = radios.find((el) => el.checked)
+      || (yesEl?.checked ? yesEl : (noEl?.checked ? noEl : null));
+    if (!selected) return null;
+    const label = selected.closest(".form-check")?.querySelector("label")?.textContent?.replace(/\s+/g, " ").trim() || "";
+    if (/^yes$/i.test(label)) return "yes";
+    if (/^no$/i.test(label)) return "no";
+    if (label) return label;
+    const value = String(selected.value ?? "").trim();
+    return value || null;
+  };
+
+  const optionLabel = (el) =>
+    el.closest(".form-check")?.querySelector("label")?.textContent?.replace(/\s+/g, " ").trim()
+    || String(el.value ?? "").trim();
+
+  const radioOptions = (radios) => radios.map((el) => ({
+    value: String(el.value ?? "").trim(),
+    label: optionLabel(el),
+    id: el.id,
+  }));
+
+  const findAnswerRadio = (radios, answer) => {
+    if (!answer) return null;
+    if (answer === "yes") {
+      const yes = radios.find((el) => /^yes$/i.test(optionLabel(el)));
+      if (yes) return yes;
+      const scored = radios.map((el, index) => {
+        const m = optionLabel(el).match(/^(\d+)\/(\d+)$/);
+        return m ? { el, numerator: Number(m[1]), denominator: Number(m[2]), index } : null;
+      }).filter(Boolean);
+      if (scored.length) return scored.sort((a, b) => b.numerator - a.numerator)[0].el;
+      return radios.find((el) => String(el.value ?? "").trim() === "1") || radios.at(-1) || null;
+    }
+    if (answer === "no") {
+      const no = radios.find((el) => /^no$/i.test(optionLabel(el)));
+      if (no) return no;
+      const scored = radios.map((el) => {
+        const m = optionLabel(el).match(/^(\d+)\/(\d+)$/);
+        return m ? { el, numerator: Number(m[1]) } : null;
+      }).filter(Boolean);
+      if (scored.length) return scored.sort((a, b) => a.numerator - b.numerator)[0].el;
+      return radios.find((el) => String(el.value ?? "").trim() === "0") || radios[0] || null;
+    }
+    return radios.find((el) =>
+      optionLabel(el) === answer
+      || String(el.value ?? "").trim() === String(answer)
+      || el.id === answer
+    ) || null;
+  };
+
+  const selectedAnswer = (radios) => {
+    const selected = radios.find((el) => el.checked);
+    if (!selected) return null;
+    const label = optionLabel(selected);
+    if (/^yes$/i.test(label)) return "yes";
+    if (/^no$/i.test(label)) return "no";
+    return label || String(selected.value ?? "").trim() || null;
+  };
+
+  const classifyRadios = (radios) => {
+    const yes = radios.find((el) => {
+      if (String(el.value ?? "").trim() === "1") return true;
+      const label = el.closest(".form-check")?.querySelector("label")?.textContent || "";
+      return /^yes$/i.test(label.trim());
+    });
+    const no = radios.find((el) => {
+      if (String(el.value ?? "").trim() === "0") return true;
+      const label = el.closest(".form-check")?.querySelector("label")?.textContent || "";
+      return /^no$/i.test(label.trim());
+    });
+    return {
+      yes: yes || radios.find((el) => el.id.endsWith("o2")),
+      no: no || radios.find((el) => el.id.endsWith("o1")),
+    };
   };
 
   VP.splitOrTitle = (title, projectType) => {
@@ -29,17 +100,26 @@
     if (side === "right") return parts[1].trim();
     if (projectType === "trekking") return parts[0].trim();
     if (projectType === "placement") return parts[1].trim();
+    if (projectType === "exam_management") return parts[0].trim();
     return title;
   };
 
   VP.rubricCounts = (rubrics) => {
-    let yes = 0, no = 0, pending = 0;
+    let yes = 0, no = 0, partial = 0, pending = 0;
     rubrics.forEach((r) => {
       if (r.answer === "yes") yes += 1;
       else if (r.answer === "no") no += 1;
-      else pending += 1;
+      else {
+        const m = String(r.answer || "").match(/^(\d+)\/(\d+)$/);
+        if (m) {
+          const n = Number(m[1]), d = Number(m[2]);
+          if (d > 0 && n === d) yes += 1;
+          else if (d > 0 && n === 0) no += 1;
+          else partial += 1;
+        } else pending += 1;
+      }
     });
-    return { total: rubrics.length, yes, no, pending, completed: yes + no };
+    return { total: rubrics.length, yes, no, partial, pending, completed: yes + no + partial };
   };
 
   VP.scanRubrics = (doc = document, projectType = "unknown") => {
@@ -48,8 +128,8 @@
       const portalId = (node.textContent || "").trim();
       const item = node.nextElementSibling;
       const q = item?.querySelector(SEL.rubricQuestion(portalId));
-      const yesEl = item?.querySelector(SEL.yesRadio(portalId));
-      const noEl = item?.querySelector(SEL.noRadio(portalId));
+      const radios = group(doc, portalId);
+      const { yes: yesEl, no: noEl } = classifyRadios(radios);
       const fullTitle = (q?.querySelector("b")?.textContent || q?.textContent || "").replace(/\s+/g, " ").trim();
       const numMatch = (q?.textContent || "").trim().match(/^(\d+)/);
       const number = numMatch ? Number(numMatch[1]) : index + 1;
@@ -58,21 +138,24 @@
         number,
         title: VP.splitOrTitle(fullTitle, projectType),
         fullTitle,
-        answer: answerOf(yesEl, noEl),
+        answer: selectedAnswer(radios),
+        options: radioOptions(radios),
         yesValue: yesEl?.value ?? "",
         noValue: noEl?.value ?? "",
         isMcq: q?.dataset?.is_mcq === "1",
       };
     });
     const counts = VP.rubricCounts(rubrics);
-    const unexpected = counts.total !== SEL.expectedCount;
+    const expectedCounts = SEL.expectedCounts || [SEL.expectedCount];
+    const unexpected = !expectedCounts.includes(counts.total);
+    const expectedLabel = expectedCounts.join(" or ");
     return {
       rubrics,
       counts,
       expectedCount: SEL.expectedCount,
       unexpected,
       warning: unexpected
-        ? `Expected ${SEL.expectedCount} rubrics but detected ${counts.total}. Please verify the portal before using bulk actions.`
+        ? `Expected ${expectedLabel} rubrics but detected ${counts.total}. Please verify the portal before using bulk actions.`
         : "",
     };
   };
@@ -80,6 +163,7 @@
   VP.markRubric = (portalId, answer, doc = document) => {
     const radios = group(doc, portalId);
     if (!radios.length) return { ok: false, error: `Rubric ${portalId} not found.` };
+    const { yes: yesEl, no: noEl } = classifyRadios(radios);
 
     if (answer === "clear") {
       radios.forEach((el) => {
@@ -89,8 +173,7 @@
         }
       });
     } else {
-      const suffix = answer === "yes" ? "o1" : "o2";
-      const target = radios.find((el) => el.id.endsWith(suffix));
+      const target = findAnswerRadio(radios, answer);
       if (!target) return { ok: false, error: `Radio for ${answer} not found.` };
       if (!target.checked) target.click();
       if (!target.checked) {
@@ -99,9 +182,7 @@
       }
     }
 
-    const yesEl = radios.find((el) => el.id.endsWith("o1"));
-    const noEl = radios.find((el) => el.id.endsWith("o2"));
-    return { ok: true, portalId, answer: answerOf(yesEl, noEl) };
+    return { ok: true, portalId, answer: selectedAnswer(radios) };
   };
 
   VP.markAllRubrics = (answer, doc = document) => {

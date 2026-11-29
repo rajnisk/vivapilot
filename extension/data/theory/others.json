@@ -8,7 +8,7 @@
       "Authn = who you are",
       "Authz = what you may do"
     ],
-    "projects": ["trekking", "placement"],
+    "projects": ["trekking", "exam_management"],
     "active": true
   },
   {

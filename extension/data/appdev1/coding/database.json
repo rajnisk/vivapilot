@@ -2,15 +2,15 @@
   {
     "id": "ad1-database-code-001",
     "category": "database",
-    "prompt": "Add a simple filter to an existing V1 SQLAlchemy query (by trek status) and return the filtered list from the current endpoint.",
-    "projects": ["trekking_v1"],
+    "prompt": "Add a filter to an existing V1 SQLAlchemy query (by examination or slot status) and return the filtered list from the endpoint.",
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-database-code-002",
     "category": "database",
-    "prompt": "Write a count query on V1 bookings for the current user and return that count from an existing dashboard endpoint.",
-    "projects": ["trekking_v1"],
+    "prompt": "Write a count query on V1 bookings for the current student and return that count from an existing dashboard endpoint.",
+    "projects": ["exam_booking_v1"],
     "active": true
   }
 ]

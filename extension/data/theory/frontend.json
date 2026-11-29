@@ -8,7 +8,7 @@
       "State changes update the view",
       "ref/reactive or Options data"
     ],
-    "projects": ["trekking", "placement"],
+    "projects": ["trekking", "exam_management"],
     "active": true
   },
   {

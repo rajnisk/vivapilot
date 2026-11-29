@@ -3,7 +3,7 @@
     "id": "frontend-code-001",
     "category": "frontend",
     "prompt": "Add a small label next to an existing record showing its current status (booking status, trek status, application status, or drive status) using a field already returned by the API.",
-    "projects": ["trekking", "placement"],
+    "projects": ["trekking", "exam_management"],
     "active": true
   },
   {
@@ -52,9 +52,9 @@
   {
     "id": "frontend-code-008",
     "category": "frontend",
-    "projectId": "placement",
+    "projectId": "exam_management",
     "prompt": "On the student drive list, show a small badge when the student has already applied so it is obvious they should not apply again.",
-    "projects": ["placement"],
+    "projects": ["exam_management"],
     "active": true
   }
 ]

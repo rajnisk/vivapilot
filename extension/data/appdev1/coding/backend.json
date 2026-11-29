@@ -2,37 +2,37 @@
   {
     "id": "ad1-backend-code-001",
     "category": "backend",
-    "prompt": "Add validation so an empty required field on the V1 booking POST returns HTTP 400 with a short error message.",
-    "projects": ["trekking_v1"],
+    "prompt": "Add validation so an empty required field on the V1 examination booking POST returns HTTP 400 with a short error message.",
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-backend-code-002",
     "category": "backend",
-    "prompt": "Modify the V1 booking endpoint so it rejects the request when the trek is not Open or when no slots remain.",
-    "projects": ["trekking_v1"],
-    "projectId": "trekking_v1",
+    "prompt": "Modify the V1 booking endpoint so it rejects the request when the slot is closed or when no capacity remains.",
+    "projects": ["exam_booking_v1"],
+    "projectId": "exam_booking_v1",
     "active": true
   },
   {
     "id": "ad1-backend-code-003",
     "category": "backend",
     "prompt": "Return HTTP 403 from one V1 admin endpoint when the caller is not an admin.",
-    "projects": ["trekking_v1"],
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-backend-code-004",
     "category": "backend",
-    "prompt": "Add one extra field to an existing V1 trek JSON response (status or remaining slots) without breaking the current frontend.",
-    "projects": ["trekking_v1"],
+    "prompt": "Add one extra field to an existing V1 examination or slot JSON response (status or remaining capacity) without breaking the frontend.",
+    "projects": ["exam_booking_v1"],
     "active": true
   },
   {
     "id": "ad1-backend-code-005",
     "category": "backend",
-    "prompt": "Change an existing V1 query so it returns only bookings for the current user, and explain how that prevents leaking other people's data.",
-    "projects": ["trekking_v1"],
+    "prompt": "Change an existing V1 query so it returns only bookings for the current student, and explain how that prevents leaking other students' data.",
+    "projects": ["exam_booking_v1"],
     "active": true
   }
 ]
